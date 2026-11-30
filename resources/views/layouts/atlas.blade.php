@@ -15,6 +15,26 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/atlas.css') }}?v={{ @filemtime(public_path('css/atlas.css')) ?: 1 }}">
+    {{-- Google Analytics: the notionproviders.com GA4 web stream --}}
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LTB4L7RLB3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-LTB4L7RLB3');
+        // tool_use: once per visit, on the first interaction with the map.
+        (function () {
+            var sent = false;
+            function use() {
+                if (sent) return;
+                sent = true;
+                gtag('event', 'tool_use', { tool_name: 'atlas' });
+            }
+            ['pointerdown', 'wheel', 'keydown'].forEach(function (type) {
+                document.addEventListener(type, use, { capture: true, passive: true });
+            });
+        })();
+    </script>
     @stack('head')
 </head>
 <body>
